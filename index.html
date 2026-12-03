@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B3B17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GBP U12 AICS" />
+  <title>GBP Frassati • Under 12 AICS 2026-27</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    :root {
+      --gbp-dark: #0B3B17;
+      --gbp-green: #136F2A;
+      --gbp-green-soft: #E8F5EC;
+      --gbp-yellow: #F7D117;
+      --gbp-yellow-soft: #FEF9D7;
+      --bg: #EEF3F0;
+      --card: #FFFFFF;
+      --text: #102418;
+      --muted: #52675B;
+      --border: #D2E0D7;
+      --win: #15803D;
+      --loss: #B91C1C;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+    }
+    .fed-topbar {
+      background: #06240E;
+      color: #CBE5D2;
+      font-size: 11px;
+      font-weight: 700;
+      padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.4px;
+    }
+    .fed-badge {
+      background: var(--gbp-yellow);
+      color: var(--gbp-dark);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 900;
+      font-size: 10px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--gbp-dark) 0%, var(--gbp-green) 100%);
+      color: #fff;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      border-bottom: 3px solid var(--gbp-yellow);
+      box-shadow: 0 3px 10px rgba(11,59,23,0.22);
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid var(--gbp-yellow);
+      background: var(--gbp-dark);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gbp-yellow);
+      line-height: 1.15;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #E6F4EA;
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sync-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(247,209,23,0.5);
+      color: #fff;
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .progress-pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(247,209,23,0.5);
+      border-radius: 10px;
+      padding: 5px 9px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .progress-pill strong {
+      display: block;
+      font-size: 13px;
+      color: var(--gbp-yellow);
+    }
+    .progress-pill span {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      color: #E6F4EA;
+    }
+    .sync-banner {
+      max-width: 760px;
+      margin: 8px auto 0;
+      padding: 0 12px;
+    }
+    .sync-banner-inner {
+      background: #DCFCE7;
+      border: 1px solid #86EFAC;
+      color: #166534;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-banner-inner.warn {
+      background: #FEF3C7;
+      border-color: #FCD34D;
+      color: #92400E;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 12px;
+    }
+    .giornata-bar {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .nav-arrow {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--border);
+      background: var(--gbp-green-soft);
+      color: var(--gbp-dark);
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .giornata-select {
+      flex: 1;
+      height: 36px;
+      border: 1.5px solid var(--gbp-green);
+      border-radius: 9px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gbp-dark);
+      background: #fff;
+      text-align: center;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      flex: 1;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--gbp-dark);
+      color: var(--gbp-yellow);
+      border-color: var(--gbp-dark);
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: #DCE8E0;
+      border-radius: 10px;
+      padding: 2px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .vt-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .vt-btn.active {
+      background: #fff;
+      color: var(--gbp-dark);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    .match-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+    .match-card.gbp-card {
+      border-left: 5px solid var(--gbp-green);
+      background: linear-gradient(90deg, var(--gbp-yellow-soft) 0%, #FFFFFF 30%);
+    }
+    .match-head {
+      background: #F7FAF8;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      gap: 6px;
+    }
+    .mod-date-badge {
+      background: #DBEAFE;
+      color: #1E40AF;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+    .status-tag {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .status-done { background: #DCFCE7; color: #166534; }
+    .status-todo { background: #FEF3C7; color: #92400E; }
+    .match-body {
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .team-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .team-name.home { text-align: right; }
+    .team-name.away { text-align: left; }
+    .team-name.is-gbp { color: var(--gbp-green); font-weight: 900; }
+    .score-pill {
+      background: var(--gbp-dark);
+      color: var(--gbp-yellow);
+      font-weight: 900;
+      font-size: 14px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      min-width: 74px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .score-pill.empty {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px dashed #B4C6BB;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .match-foot {
+      padding: 6px 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      gap: 6px;
+    }
+    .btn-map {
+      background: var(--gbp-green-soft);
+      color: var(--gbp-dark);
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .compact-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .compact-group-title {
+      background: var(--gbp-dark);
+      color: var(--gbp-yellow);
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+    }
+    .compact-group-date {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #E6F4EA;
+      background: rgba(255,255,255,0.12);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .compact-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-bottom: 1px solid #E7EFEA;
+      cursor: pointer;
+    }
+    .compact-row:last-child {
+      border-bottom: none;
+    }
+    .compact-row.gbp-compact {
+      background: var(--gbp-yellow-soft);
+      box-shadow: inset 4px 0 0 var(--gbp-green);
+    }
+    .c-team {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .c-team.home { text-align: right; }
+    .c-team.away { text-align: left; }
+    .c-team.is-gbp { color: var(--gbp-green); font-weight: 900; }
+    .c-score {
+      background: var(--gbp-dark);
+      color: var(--gbp-yellow);
+      font-weight: 900;
+      font-size: 13px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      min-width: 64px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+    .c-score.empty {
+      background: #F1F5F3;
+      color: var(--muted);
+      border: 1px solid #CFDCD4;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .table-wrap {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    table.fed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.fed-table th {
+      background: var(--gbp-dark);
+      color: var(--gbp-yellow);
+      padding: 10px 5px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.fed-table th:nth-child(2), table.fed-table td:nth-child(2) {
+      text-align: left;
+      padding-left: 8px;
+    }
+    table.fed-table td {
+      padding: 9px 5px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-weight: 600;
+    }
+    table.fed-table tr.gbp-row {
+      background: var(--gbp-yellow-soft);
+      font-weight: 800;
+      color: var(--gbp-dark);
+    }
+    .form-dots {
+      display: inline-flex;
+      gap: 3px;
+      justify-content: center;
+    }
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      font-size: 9px;
+      font-weight: 900;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dot-v { background: var(--win); }
+    .dot-p { background: var(--loss); }
+    .team-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 9px;
+    }
+    .team-card.gbp-team {
+      border: 2px solid var(--gbp-green);
+      background: linear-gradient(180deg, var(--gbp-yellow-soft) 0%, #FFFFFF 45%);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 36, 14, 0.65);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      padding: 12px;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      padding: 16px;
+      border-top: 5px solid var(--gbp-yellow);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-scores {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      background: var(--bg);
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .big-input {
+      width: 68px;
+      height: 48px;
+      font-size: 22px;
+      font-weight: 900;
+      text-align: center;
+      border: 2px solid var(--gbp-green);
+      border-radius: 10px;
+      color: var(--gbp-dark);
+      background: #fff;
+    }
+    .schedule-edit-box {
+      background: #F7FAF8;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .schedule-edit-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gbp-dark);
+      text-transform: uppercase;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+    .field-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .dt-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--gbp-green);
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+    .note-input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .backup-textarea {
+      width: 100%;
+      height: 115px;
+      padding: 9px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: monospace;
+      font-size: 11px;
+      background: #F8FAFC;
+      color: #0F172A;
+      resize: none;
+      margin: 8px 0 10px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-green { background: var(--gbp-green); color: #fff; }
+    .btn-yellow { background: var(--gbp-yellow); color: var(--gbp-dark); }
+    .btn-gray { background: #E2E8F0; color: #1E293B; }
+    .btn-red { background: #FEE2E2; color: #991B1B; }
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 2px solid var(--border);
+      display: flex;
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 100;
+    }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: none;
+      padding: 9px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--gbp-dark);
+      background: var(--gbp-green-soft);
+      box-shadow: inset 0 3px 0 var(--gbp-green);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="fed-topbar">
+    <span>CAMPIONATO U12 AICS • 2026/27</span>
+    <span class="fed-badge">GITHUB SYNC</span>
+  </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="icon-512.png" alt="Logo GBP" />
+        <div>
+          <h1>GBP PG FRASSATI RM</h1>
+          <p>Regular Season • Southern Division</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="sync-btn" onclick="openConfigUrlModal()" title="Imposta URL Dati">⚙️</button>
+        <button class="sync-btn" onclick="syncRemoteData(true)" title="Sincronizza Dati">🔄</button>
+        <div class="progress-pill">
+          <strong id="played-counter">0 / 42</strong>
+          <span>Omologate</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="sync-banner" class="sync-banner hidden">
+    <div id="sync-banner-inner" class="sync-banner-inner">
+      <span id="sync-msg">Sincronizzazione...</span>
+      <button onclick="document.getElementById('sync-banner').classList.add('hidden')" style="border:none;background:none;font-weight:900;cursor:pointer;color:inherit;">✕</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="tab-calendario">
+      <div class="giornata-bar">
+        <button class="nav-arrow" onclick="stepTurno(-1)">‹</button>
+        <select class="giornata-select" id="turnoSelect" onchange="renderCalendario()">
+          <option value="ALL">Tutte le Giornate (1S – 14S)</option>
+        </select>
+        <button class="nav-arrow" onclick="stepTurno(1)">›</button>
+      </div>
+
+      <div class="controls-row">
+        <div class="filters">
+          <button class="chip active" onclick="setFilter('all', this)">Tutte (42)</button>
+          <button class="chip" onclick="setFilter('gbp', this)">Solo GBP (12)</button>
+          <button class="chip" onclick="setFilter('todo', this)">Da giocare</button>
+          <button class="chip" onclick="setFilter('done', this)">Omologate</button>
+        </div>
+        <div class="view-toggle" title="Cambia modalità visualizzazione">
+          <button class="vt-btn active" id="btn-view-compact" onclick="setViewMode('compact')">⚡ Leggera</button>
+          <button class="vt-btn" id="btn-view-full" onclick="setViewMode('full')">📋 Dettagli</button>
+        </div>
+      </div>
+
+      <div id="matches-list"></div>
+    </section>
+
+    <section id="tab-classifica" class="hidden">
+      <div class="table-wrap">
+        <table class="fed-table">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Società</th>
+              <th>Pt</th>
+              <th>G</th>
+              <th>V</th>
+              <th>P</th>
+              <th>PF</th>
+              <th>PS</th>
+              <th>Diff</th>
+              <th>Ultime 5</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-green" onclick="shareWhatsApp()">Condividi Classifica</button>
+        <button class="btn btn-yellow" onclick="openAdminExportModal()">Esporta dati_ufficiali.json</button>
+        <button class="btn btn-gray" onclick="syncRemoteData(true)">Sincronizza Dati</button>
+      </div>
+    </section>
+
+    <section id="tab-squadre" class="hidden">
+      <div id="teams-list"></div>
+    </section>
+  </main>
+
+  <div id="referto-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;font-weight:900;color:var(--gbp-green);" id="mod-meta">REFERTO GARA</span>
+        <button onclick="closeModal()" style="border:none;background:none;font-size:20px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;" id="mod-campo"></div>
+
+      <div class="modal-scores">
+        <div style="text-align:center;">
+          <div style="font-size:12px;font-weight:800;margin-bottom:6px;" id="mod-home"></div>
+          <input type="number" inputmode="numeric" id="mod-score-a" class="big-input" placeholder="-" />
+        </div>
+        <div style="font-size:20px;font-weight:900;color:var(--muted);">:</div>
+        <div style="text-align:center;">
+          <div style="font-size:12px;font-weight:800;margin-bottom:6px;" id="mod-away"></div>
+          <input type="number" inputmode="numeric" id="mod-score-b" class="big-input" placeholder="-" />
+        </div>
+      </div>
+
+      <div class="schedule-edit-box">
+        <div class="schedule-edit-title">
+          <span>📅 Data e Orario Gara</span>
+          <button type="button" class="reset-link" onclick="resetScheduleInputs()">Ripristina data ufficiale</button>
+        </div>
+        <div class="schedule-grid">
+          <div>
+            <label class="field-label" for="mod-date">Data</label>
+            <input type="date" id="mod-date" class="dt-input" />
+          </div>
+          <div>
+            <label class="field-label" for="mod-time">Ora</label>
+            <input type="time" id="mod-time" class="dt-input" />
+          </div>
+        </div>
+      </div>
+
+      <input type="text" id="mod-note" class="note-input" placeholder="Note referto / parziali tempi / rinvio (facoltativo)..." />
+
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="saveModal()">Salva Modifiche</button>
+        <button class="btn btn-red" onclick="clearModal()">Azzera Tutto</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="backup-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;font-weight:900;color:var(--gbp-green);">AGGIORNA GITHUB (dati_ufficiali.json)</span>
+        <button onclick="closeBackupModal()" style="border:none;background:none;font-size:20px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:6px 0 4px;line-height:1.4;">
+        Copia il testo qui sotto (o scarica il file <strong>dati_ufficiali.json</strong>) e incollalo nel tuo file su GitHub: tutti i dispositivi si aggiorneranno automaticamente!
+      </p>
+      <textarea id="bk-text" class="backup-textarea" readonly></textarea>
+
+      <div class="btn-row">
+        <button class="btn btn-yellow" id="btn-copy-bk" onclick="copyBackupText()">📋 Copia JSON per GitHub</button>
+        <button class="btn btn-green" onclick="downloadOfficialJSON()">💾 Scarica File .json</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="url-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeUrlModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;font-weight:900;color:var(--gbp-green);">SORGENTE DATI UFFICIALI</span>
+        <button onclick="closeUrlModal()" style="border:none;background:none;font-size:20px;font-weight:900;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:6px 0 8px;line-height:1.4;">
+        URL del file <strong>dati_ufficiali.json</strong> su GitHub Pages da cui l'app scarica automaticamente risultati e rinvii:
+      </p>
+      <input type="url" id="github-url-input" class="note-input" placeholder="https://michel1977pop.github.io/gbp-u12-dati/dati_ufficiali.json" />
+      <div class="btn-row">
+        <button class="btn btn-green" onclick="saveGithubUrl()">Salva e Sincronizza</button>
+        <button class="btn btn-gray" onclick="resetGithubUrl()">Ripristina Default</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('calendario', this)">
+      <span>📅</span><span>Calendario</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('classifica', this)">
+      <span>🏆</span><span>Classifica</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('squadre', this)">
+      <span>🏟️</span><span>Squadre & Impianti</span>
+    </button>
+  </nav>
+
+  <script>
+    const DEFAULT_GITHUB_RAW_URL = "https://michel1977pop.github.io/gbp-u12-dati/dati_ufficiali.json";
+
+    const MATCHES = [
+      { id: 102, turno: "1S", data: "martedì 10/11/2026", ora: "17:45", campo: "Parr. Buon Pastore, Via Luigi Perna 3 - 00142 Roma", home: "GBP PG FRASSATI RM", away: "LIBERTAS ROMA SUD" },
+      { id: 104, turno: "1S", data: "sabato 14/11/2026", ora: "12:00", campo: "Pala Colle La Salle, Via dell'Imbrecciato 181 - 00149 Roma", home: "ELITE BASKET RM", away: "OLIMPIC ROMA NOVE" },
+      { id: 105, turno: "1S", data: "sabato 14/11/2026", ora: "14:00", campo: "ICS Orazio, Via Singen 54 - 00071 Pomezia", home: "HELL'S BASKET TEAM", away: "ALFA OMEGA" },
+      { id: 107, turno: "2S", data: "sabato 21/11/2026", ora: "12:00", campo: "Pala Torrino, Via Fiume Giallo 47 - 00144 Roma", home: "OLIMPIC ROMA NOVE", away: "BLOK BASKETBALL" },
+      { id: 111, turno: "2S", data: "domenica 10/01/2027", ora: "16:00", campo: "Is.T.Aer. De Pinedo, Via F. Morandini 30 - 00142 Roma", home: "LIBERTAS ROMA SUD", away: "HELL'S BASKET TEAM" },
+      { id: 112, turno: "2S", data: "domenica 22/11/2026", ora: "16:00", campo: "Alfa Omega, Via Isole del Capo Verde 219 - 00121 Ostia Lido", home: "ALFA OMEGA", away: "ELITE BASKET RM" },
+      { id: 114, turno: "3S", data: "sabato 28/11/2026", ora: "12:00", campo: "Pala Colle La Salle, Via dell'Imbrecciato 181 - 00149 Roma", home: "ELITE BASKET RM", away: "LIBERTAS ROMA SUD" },
+      { id: 115, turno: "3S", data: "sabato 28/11/2026", ora: "14:00", campo: "ICS Orazio, Via Singen 54 - 00071 Pomezia", home: "HELL'S BASKET TEAM", away: "GBP PG FRASSATI RM" },
+      { id: 118, turno: "3S", data: "domenica 29/11/2026", ora: "11:30", campo: "Pala Blok, Via dell'Idroscalo 82 - 00121 Ostia Lido", home: "BLOK BASKETBALL", away: "ALFA OMEGA" },
+      { id: 119, turno: "4S", data: "martedì 01/12/2026", ora: "17:45", campo: "Parr. Buon Pastore, Via Luigi Perna 3 - 00142 Roma", home: "GBP PG FRASSATI RM", away: "ELITE BASKET RM" },
+      { id: 123, turno: "4S", data: "domenica 06/12/2026", ora: "15:30", campo: "Is.T.Aer. De Pinedo, Via F. Morandini 30 - 00142 Roma", home: "LIBERTAS ROMA SUD", away: "BLOK BASKETBALL" },
+      { id: 124, turno: "4S", data: "domenica 06/12/2026", ora: "16:00", campo: "Alfa Omega, Via Isole del Capo Verde 219 - 00121 Ostia Lido", home: "ALFA OMEGA", away: "OLIMPIC ROMA NOVE" },
+      { id: 125, turno: "5S", data: "sabato 12/12/2026", ora: "09:30", campo: "Pala Torrino, Via Fiume Giallo 47 - 00144 Roma", home: "OLIMPIC ROMA NOVE", away: "LIBERTAS ROMA SUD" },
+      { id: 126, turno: "5S", data: "sabato 12/12/2026", ora: "12:00", campo: "Pala Colle La Salle, Via dell'Imbrecciato 181 - 00149 Roma", home: "ELITE BASKET RM", away: "HELL'S BASKET TEAM" },
+      { id: 130, turno: "5S", data: "domenica 13/12/2026", ora: "11:30", campo: "Pala Blok, Via dell'Idroscalo 82 - 00121 Ostia Lido", home: "BLOK BASKETBALL", away: "GBP PG FRASSATI RM" },
+      { id: 132, turno: "6S", data: "martedì 15/12/2026", ora: "17:45", campo: "Parr. Buon Pastore, Via Luigi Perna 3 - 00142 Roma", home: "GBP PG FRASSATI RM", away: "OLIMPIC ROMA NOVE" },
+      { id: 135, turno: "6S", data: "sabato 19/12/2026", ora: "14:00", campo: "ICS Orazio, Via Singen 54 - 00071 Pomezia", home: "HELL'S BASKET TEAM", away: "BLOK BASKETBALL" },
+      { id: 136, turno: "6S", data: "domenica 20/12/2026", ora: "15:30", campo: "Is.T.Aer. De Pinedo, Via F. Morandini 30 - 00142 Roma", home: "LIBERTAS ROMA SUD", away: "ALFA OMEGA" },
+      { id: 137, turno: "7S", data: "sabato 16/01/2027", ora: "09:30", campo: "Pala Torrino, Via Fiume Giallo 47 - 00144 Roma", home: "OLIMPIC ROMA NOVE", away: "HELL'S BASKET TEAM" },
+      { id: 141, turno: "7S", data: "domenica 17/01/2027", ora: "11:30", campo: "Pala Blok, Via dell'Idroscalo 82 - 00121 Ostia Lido", home: "BLOK BASKETBALL", away: "ELITE BASKET RM" },
+      { id: 142, turno: "7S", data: "domenica 17/01/2027", ora: "11:00", campo: "Alfa Omega, Via Isole del Capo Verde 219 - 00121 Ostia Lido", home: "ALFA OMEGA", away: "GBP PG FRASSATI RM" },
+      { id: 143, turno: "8S", data: "sabato 23/01/2027", ora: "09:30", campo: "Pala Torrino, Via Fiume Giallo 47 - 00144 Roma", home: "OLIMPIC ROMA NOVE", away: "ELITE BASKET RM" },
+      { id: 147, turno: "8S", data: "domenica 24/01/2027", ora: "15:30", campo: "Is.T.Aer. De Pinedo, Via F. Morandini 30 - 00142 Roma", home: "LIBERTAS ROMA SUD", away: "GBP PG FRASSATI RM" },
+      { id: 148, turno: "8S", data: "domenica 24/01/2027", ora: "15:30", campo: "Alfa Omega, Via Isole del Capo Verde 219 - 00121 Ostia Lido", home: "ALFA OMEGA", away: "HELL'S BASKET TEAM" },
+      { id: 150, turno: "9S", data: "sabato 30/01/2027", ora: "12:00", campo: "Pala Colle La Salle, Via dell'Imbrecciato 181 - 00149 Roma", home: "ELITE BASKET RM", away: "ALFA OMEGA" },
+      { id: 151, turno: "9S", data: "sabato 30/01/2027", ora: "14:00", campo: "ICS Orazio, Via Singen 54 - 00071 Pomezia", home: "HELL'S BASKET TEAM", away: "LIBERTAS ROMA SUD" },
+      { id: 154, turno: "9S", data: "domenica 31/01/2027", ora: "11:30", campo: "Pala Blok, Via dell'Idroscalo 82 - 00121 Ostia Lido", home: "BLOK BASKETBALL", away: "OLIMPIC ROMA NOVE" },
+      { id: 155, turno: "10S", data: "martedì 02/02/2027", ora: "17:45", campo: "Parr. Buon Pastore, Via Luigi Perna 3 - 00142 Roma", home: "GBP PG FRASSATI RM", away: "HELL'S BASKET TEAM" },
+      { id: 159, turno: "10S", data: "domenica 07/02/2027", ora: "15:30", campo: "Is.T.Aer. De Pinedo, Via F. Morandini 30 - 00142 Roma", home: "LIBERTAS ROMA SUD", away: "ELITE BASKET RM" },
+      { id: 160, turno: "10S", data: "domenica 07/02/2027", ora: "17:00", campo: "Alfa Omega, Via Isole del Capo Verde 219 - 00121 Ostia Lido", home: "ALFA OMEGA", away: "BLOK BASKETBALL" },
+      { id: 161, turno: "11S", data: "sabato 20/02/2027", ora: "09:30", campo: "Pala Torrino, Via Fiume Giallo 47 - 00144 Roma", home: "OLIMPIC ROMA NOVE", away: "ALFA OMEGA" },
+      { id: 162, turno: "11S", data: "sabato 20/02/2027", ora: "12:00", campo: "Pala Colle La Salle, Via dell'Imbrecciato 181 - 00149 Roma", home: "ELITE BASKET RM", away: "GBP PG FRASSATI RM" },
+      { id: 166, turno: "11S", data: "domenica 21/02/2027", ora: "11:30", campo: "Pala Blok, Via dell'Idroscalo 82 - 00121 Ostia Lido", home: "BLOK BASKETBALL", away: "LIBERTAS ROMA SUD" },
+      { id: 168, turno: "12S", data: "martedì 23/02/2027", ora: "17:45", campo: "Parr. Buon Pastore, Via Luigi Perna 3 - 00142 Roma", home: "GBP PG FRASSATI RM", away: "BLOK BASKETBALL" },
+      { id: 171, turno: "12S", data: "sabato 27/02/2027", ora: "14:00", campo: "ICS Orazio, Via Singen 54 - 00071 Pomezia", home: "HELL'S BASKET TEAM", away: "ELITE BASKET RM" },
+      { id: 172, turno: "12S", data: "sabato 12/12/2026", ora: "15:30", campo: "Is.T.Aer. De Pinedo, Via F. Morandini 30 - 00142 Roma", home: "LIBERTAS ROMA SUD", away: "OLIMPIC ROMA NOVE" },
+      { id: 173, turno: "13S", data: "sabato 06/03/2027", ora: "09:30", campo: "Pala Torrino, Via Fiume Giallo 47 - 00144 Roma", home: "OLIMPIC ROMA NOVE", away: "GBP PG FRASSATI RM" },
+      { id: 177, turno: "13S", data: "domenica 07/03/2027", ora: "11:30", campo: "Pala Blok, Via dell'Idroscalo 82 - 00121 Ostia Lido", home: "BLOK BASKETBALL", away: "HELL'S BASKET TEAM" },
+      { id: 178, turno: "13S", data: "domenica 07/03/2027", ora: "16:00", campo: "Alfa Omega, Via Isole del Capo Verde 219 - 00121 Ostia Lido", home: "ALFA OMEGA", away: "LIBERTAS ROMA SUD" },
+      { id: 180, turno: "14S", data: "martedì 09/03/2027", ora: "17:45", campo: "Parr. Buon Pastore, Via Luigi Perna 3 - 00142 Roma", home: "GBP PG FRASSATI RM", away: "ALFA OMEGA" },
+      { id: 182, turno: "14S", data: "sabato 13/03/2027", ora: "12:00", campo: "Pala Colle La Salle, Via dell'Imbrecciato 181 - 00149 Roma", home: "ELITE BASKET RM", away: "BLOK BASKETBALL" },
+      { id: 183, turno: "14S", data: "sabato 13/03/2027", ora: "14:00", campo: "ICS Orazio, Via Singen 54 - 00071 Pomezia", home: "HELL'S BASKET TEAM", away: "OLIMPIC ROMA NOVE" }
+    ];
+
+    const STORE_KEY = "gbp_fipav_u12_2026_27";
+    const VIEW_KEY = "gbp_fipav_u12_view_mode";
+    const URL_KEY = "gbp_fipav_u12_github_url";
+    let results = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    let viewMode = localStorage.getItem(VIEW_KEY) || "compact";
+    let currentFilter = "all";
+    let activeMatchId = null;
+    const TURNI = [...new Set(MATCHES.map(m => m.turno))];
+    const GIORNI_IT = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+
+    function getRemoteUrl() {
+      return localStorage.getItem(URL_KEY) || DEFAULT_GITHUB_RAW_URL;
+    }
+
+    function showSyncBanner(msg, isWarn = false) {
+      const wrap = document.getElementById("sync-banner");
+      const inner = document.getElementById("sync-banner-inner");
+      const txt = document.getElementById("sync-msg");
+      txt.textContent = msg;
+      inner.classList.toggle("warn", isWarn);
+      wrap.classList.remove("hidden");
+      setTimeout(() => wrap.classList.add("hidden"), 4500);
+    }
+
+    async function syncRemoteData(manual = false) {
+      const url = getRemoteUrl();
+      if (!url) {
+        if (manual) showSyncBanner("⚠️ Configura prima l'URL dei dati premendo l'icona ⚙️ in alto.", true);
+        return;
+      }
+      try {
+        const separator = url.includes("?") ? "&" : "?";
+        const res = await fetch(url + separator + "t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const remoteResults = data.risultati || data;
+        if (remoteResults && typeof remoteResults === "object") {
+          results = Object.assign({}, results, remoteResults);
+          localStorage.setItem(STORE_KEY, JSON.stringify(results));
+          refreshAll();
+          if (manual) showSyncBanner("✅ Dati ufficiali sincronizzati!");
+        }
+      } catch (e) {
+        if (manual) showSyncBanner("⚠️ Errore connessione (attiva modalità offline con dati salvati).", true);
+      }
+    }
+
+    function openConfigUrlModal() {
+      document.getElementById("github-url-input").value = getRemoteUrl();
+      document.getElementById("url-modal").classList.remove("hidden");
+    }
+    function closeUrlModal() {
+      document.getElementById("url-modal").classList.add("hidden");
+    }
+    function saveGithubUrl() {
+      const val = document.getElementById("github-url-input").value.trim();
+      if (val) localStorage.setItem(URL_KEY, val);
+      closeUrlModal();
+      syncRemoteData(true);
+    }
+    function resetGithubUrl() {
+      localStorage.removeItem(URL_KEY);
+      document.getElementById("github-url-input").value = DEFAULT_GITHUB_RAW_URL;
+    }
+
+    function parseItDateToISO(str) {
+      const match = str.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (!match) return "";
+      return `${match[3]}-${match[2]}-${match[1]}`;
+    }
+
+    function formatISOToItDate(iso) {
+      if (!iso || !iso.includes("-")) return "";
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayName = GIORNI_IT[dt.getDay()];
+      return `${dayName} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${y}`;
+    }
+
+    function formatShortDate(iso) {
+      if (!iso || !iso.includes("-")) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y.slice(2)}`;
+    }
+
+    function getMatchSchedule(m) {
+      const r = results[m.id] || {};
+      const isoDate = r.customDate || parseItDateToISO(m.data);
+      const customDate = r.customDate ? formatISOToItDate(r.customDate) : m.data;
+      const customTime = r.customTime || m.ora;
+      const isModified = Boolean((r.customDate && r.customDate !== parseItDateToISO(m.data)) || (r.customTime && r.customTime !== m.ora));
+      return { data: customDate, isoDate, ora: customTime, isModified };
+    }
+
+    function getTurnoDateRangeLabel(items) {
+      const isos = [...new Set(items.map(m => getMatchSchedule(m).isoDate).filter(Boolean))].sort();
+      if (isos.length === 0) return "";
+      if (isos.length === 1) return "📅 " + formatShortDate(isos[0]);
+      return `📅 ${formatShortDate(isos[0])} – ${formatShortDate(isos[isos.length - 1])}`;
+    }
+
+    function init() {
+      const sel = document.getElementById("turnoSelect");
+      TURNI.forEach((t, idx) => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = `${idx + 1}ª Giornata (${t})`;
+        sel.appendChild(opt);
+      });
+      updateViewToggleUI();
+      refreshAll();
+      syncRemoteData(false);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncRemoteData(false);
+    });
+
+    function setViewMode(mode, skipRender = false) {
+      viewMode = mode;
+      localStorage.setItem(VIEW_KEY, mode);
+      updateViewToggleUI();
+      if (!skipRender) renderCalendario();
+    }
+
+    function updateViewToggleUI() {
+      document.getElementById("btn-view-compact").classList.toggle("active", viewMode === "compact");
+      document.getElementById("btn-view-full").classList.toggle("active", viewMode === "full");
+    }
+
+    function isDone(m) {
+      const r = results[m.id];
+      return r && r.a !== "" && r.b !== "" && !isNaN(r.a) && !isNaN(r.b);
+    }
+
+    function stepTurno(dir) {
+      const sel = document.getElementById("turnoSelect");
+      let idx = sel.selectedIndex + dir;
+      if (idx < 0) idx = sel.options.length - 1;
+      if (idx >= sel.options.length) idx = 0;
+      sel.selectedIndex = idx;
+      renderCalendario();
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      if (f === "gbp") {
+        setViewMode("full", true);
+      } else if (f === "all") {
+        setViewMode("compact", true);
+      }
+      renderCalendario();
+    }
+
+    function renderCalendario() {
+      const turno = document.getElementById("turnoSelect").value;
+      const list = MATCHES.filter(m => {
+        if (turno !== "ALL" && m.turno !== turno) return false;
+        if (currentFilter === "gbp" && !(m.home.includes("FRASSATI") || m.away.includes("FRASSATI"))) return false;
+        if (currentFilter === "done" && !isDone(m)) return false;
+        if (currentFilter === "todo" && isDone(m)) return false;
+        return true;
+      });
+
+      const container = document.getElementById("matches-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="team-card" style="text-align:center;color:var(--muted);">Nessuna gara trovata.</div>`;
+        return;
+      }
+
+      if (viewMode === "compact") {
+        const groups = {};
+        list.forEach(m => {
+          if (!groups[m.turno]) groups[m.turno] = [];
+          groups[m.turno].push(m);
+        });
+
+        container.innerHTML = Object.entries(groups).map(([t, items]) => {
+          const gIdx = TURNI.indexOf(t) + 1;
+          const dateLabel = getTurnoDateRangeLabel(items);
+          const rowsHtml = items.map(m => {
+            const done = isDone(m);
+            const r = results[m.id] || {};
+            const isGbp = m.home.includes("FRASSATI") || m.away.includes("FRASSATI");
+            return `
+              <div class="compact-row ${isGbp ? 'gbp-compact' : ''}" onclick="openModal(${m.id})">
+                <div class="c-team home ${m.home.includes('FRASSATI') ? 'is-gbp' : ''}">${m.home}</div>
+                <div class="c-score ${done ? '' : 'empty'}">${done ? `${r.a} - ${r.b}` : 'vs'}</div>
+                <div class="c-team away ${m.away.includes('FRASSATI') ? 'is-gbp' : ''}">${m.away}</div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="compact-group">
+              <div class="compact-group-title">
+                <span>${gIdx}ª GIORNATA (${t})</span>
+                <span class="compact-group-date">${dateLabel}</span>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      container.innerHTML = list.map(m => {
+        const done = isDone(m);
+        const r = results[m.id] || {};
+        const sched = getMatchSchedule(m);
+        const isGbp = m.home.includes("FRASSATI") || m.away.includes("FRASSATI");
+        const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m.campo);
+        return `
+          <div class="match-card ${isGbp ? 'gbp-card' : ''}" onclick="openModal(${m.id})">
+            <div class="match-head">
+              <span>Gara ${m.id} • ${m.turno} • ${sched.data} (${sched.ora}) ${sched.isModified ? '<span class="mod-date-badge">Modificata</span>' : ''}</span>
+              <span class="status-tag ${done ? 'status-done' : 'status-todo'}">${done ? 'Omologata' : 'Da giocare'}</span>
+            </div>
+            <div class="match-body">
+              <div class="team-name home ${m.home.includes('FRASSATI') ? 'is-gbp' : ''}">${m.home}</div>
+              <div class="score-pill ${done ? '' : 'empty'}">${done ? `${r.a} - ${r.b}` : 'Inserisci'}</div>
+              <div class="team-name away ${m.away.includes('FRASSATI') ? 'is-gbp' : ''}">${m.away}</div>
+            </div>
+            ${r.note ? `<div style="padding:0 12px 6px;font-size:11px;color:var(--gbp-green);font-weight:700;">📝 ${r.note}</div>` : ''}
+            <div class="match-foot">
+              <span>📍 ${m.campo}</span>
+              <a class="btn-map" href="${mapUrl}" target="_blank" onclick="event.stopPropagation()">Mappa ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      activeMatchId = id;
+      const m = MATCHES.find(x => x.id === id);
+      const r = results[id] || { a: "", b: "", note: "", customDate: "", customTime: "" };
+      document.getElementById("mod-meta").textContent = `MODIFICA GARA N° ${m.id} • TURNO ${m.turno}`;
+      document.getElementById("mod-campo").textContent = m.campo;
+      document.getElementById("mod-home").textContent = m.home;
+      document.getElementById("mod-away").textContent = m.away;
+      document.getElementById("mod-score-a").value = r.a !== undefined ? r.a : "";
+      document.getElementById("mod-score-b").value = r.b !== undefined ? r.b : "";
+      document.getElementById("mod-date").value = r.customDate || parseItDateToISO(m.data);
+      document.getElementById("mod-time").value = r.customTime || m.ora;
+      document.getElementById("mod-note").value = r.note || "";
+      document.getElementById("referto-modal").classList.remove("hidden");
+    }
+
+    function resetScheduleInputs() {
+      const m = MATCHES.find(x => x.id === activeMatchId);
+      if (!m) return;
+      document.getElementById("mod-date").value = parseItDateToISO(m.data);
+      document.getElementById("mod-time").value = m.ora;
+    }
+
+    function closeModal() { document.getElementById("referto-modal").classList.add("hidden"); }
+
+    function saveModal() {
+      const m = MATCHES.find(x => x.id === activeMatchId);
+      const a = document.getElementById("mod-score-a").value;
+      const b = document.getElementById("mod-score-b").value;
+      const newDate = document.getElementById("mod-date").value;
+      const newTime = document.getElementById("mod-time").value;
+      const note = document.getElementById("mod-note").value.trim();
+
+      const origDate = parseItDateToISO(m.data);
+      const customDate = (newDate && newDate !== origDate) ? newDate : "";
+      const customTime = (newTime && newTime !== m.ora) ? newTime : "";
+
+      if (a === "" && b === "" && !note && !customDate && !customTime) {
+        delete results[activeMatchId];
+      } else {
+        results[activeMatchId] = {
+          a: a === "" ? "" : Math.max(0, parseInt(a, 10)),
+          b: b === "" ? "" : Math.max(0, parseInt(b, 10)),
+          customDate,
+          customTime,
+          note
+        };
+      }
+      localStorage.setItem(STORE_KEY, JSON.stringify(results));
+      closeModal();
+      refreshAll();
+    }
+
+    function clearModal() {
+      delete results[activeMatchId];
+      localStorage.setItem(STORE_KEY, JSON.stringify(results));
+      closeModal();
+      refreshAll();
+    }
+
+    function computeStandings() {
+      const map = {};
+      MATCHES.forEach(m => {
+        map[m.home] = { name: m.home, pt: 0, g: 0, v: 0, p: 0, pf: 0, ps: 0, form: [], homeCourt: m.campo };
+        if (!map[m.away]) map[m.away] = { name: m.away, pt: 0, g: 0, v: 0, p: 0, pf: 0, ps: 0, form: [], homeCourt: "" };
+      });
+      MATCHES.forEach(m => {
+        if (!isDone(m)) return;
+        const a = Number(results[m.id].a);
+        const b = Number(results[m.id].b);
+        map[m.home].g++; map[m.away].g++;
+        map[m.home].pf += a; map[m.home].ps += b;
+        map[m.away].pf += b; map[m.away].ps += a;
+        if (a > b) {
+          map[m.home].v++; map[m.home].pt += 2; map[m.home].form.push("V");
+          map[m.away].p++; map[m.away].form.push("P");
+        } else if (b > a) {
+          map[m.away].v++; map[m.away].pt += 2; map[m.away].form.push("V");
+          map[m.home].p++; map[m.home].form.push("P");
+        }
+      });
+      return Object.values(map).sort((x, y) => {
+        if (y.pt !== x.pt) return y.pt - x.pt;
+        const dx = x.pf - x.ps, dy = y.pf - y.ps;
+        if (dy !== dx) return dy - dx;
+        if (y.pf !== x.pf) return y.pf - x.pf;
+        if (x.name.includes("FRASSATI")) return -1;
+        if (y.name.includes("FRASSATI")) return 1;
+        return x.name.localeCompare(y.name);
+      });
+    }
+
+    function renderClassifica() {
+      const st = computeStandings();
+      document.getElementById("standings-body").innerHTML = st.map((t, i) => {
+        const isGbp = t.name.includes("FRASSATI");
+        const diff = t.pf - t.ps;
+        const last5 = t.form.slice(-5).map(res => `<span class="dot ${res === 'V' ? 'dot-v' : 'dot-p'}">${res}</span>`).join("") || "-";
+        return `
+          <tr class="${isGbp ? 'gbp-row' : ''}">
+            <td>${i + 1}</td>
+            <td>${t.name}</td>
+            <td><strong>${t.pt}</strong></td>
+            <td>${t.g}</td>
+            <td>${t.v}</td>
+            <td>${t.p}</td>
+            <td>${t.pf}</td>
+            <td>${t.ps}</td>
+            <td>${diff > 0 ? '+' + diff : diff}</td>
+            <td><div class="form-dots">${last5}</div></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderSquadre() {
+      const st = computeStandings();
+      document.getElementById("teams-list").innerHTML = st.map((t, i) => {
+        const isGbp = t.name.includes("FRASSATI");
+        const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(t.homeCourt);
+        return `
+          <div class="team-card ${isGbp ? 'gbp-team' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;color:${isGbp ? 'var(--gbp-green)' : 'var(--text)'};">${i + 1}° • ${t.name}</strong>
+              <span style="font-size:12px;font-weight:800;background:var(--gbp-green-soft);padding:3px 8px;border-radius:6px;">${t.pt} pt (${t.v}V-${t.p}P)</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <span>🏟️ ${t.homeCourt}</span>
+              <a class="btn-map" href="${mapUrl}" target="_blank">Mappa ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function shareWhatsApp() {
+      const st = computeStandings();
+      let msg = "*CLASSIFICA UNDER 12 AICS 2026-27 (Southern Division)*\n\n";
+      st.forEach((t, i) => {
+        const diff = t.pf - t.ps;
+        msg += `${i + 1}. *${t.name}* — ${t.pt} pt (${t.v}V-${t.p}P, diff ${diff >= 0 ? '+' + diff : diff})\n`;
+      });
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function getOfficialPayloadString() {
+      return JSON.stringify({
+        _aggiornato_il: new Date().toISOString().slice(0, 10),
+        risultati: results
+      }, null, 2);
+    }
+
+    function openAdminExportModal() {
+      document.getElementById("bk-text").value = getOfficialPayloadString();
+      document.getElementById("backup-modal").classList.remove("hidden");
+    }
+
+    function closeBackupModal() {
+      document.getElementById("backup-modal").classList.add("hidden");
+    }
+
+    function downloadOfficialJSON() {
+      const jsonStr = getOfficialPayloadString();
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "dati_ufficiali.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function copyBackupText() {
+      const txt = document.getElementById("bk-text");
+      const btn = document.getElementById("btn-copy-bk");
+      txt.focus();
+      txt.select();
+      txt.setSelectionRange(0, 99999);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      if (!ok && navigator.clipboard) {
+        navigator.clipboard.writeText(txt.value).catch(() => {});
+      }
+      btn.textContent = "✅ Copiato!";
+      setTimeout(() => { btn.textContent = "📋 Copia JSON per GitHub"; }, 2500);
+    }
+
+    function refreshAll() {
+      const doneCount = MATCHES.filter(isDone).length;
+      document.getElementById("played-counter").textContent = `${doneCount} / ${MATCHES.length}`;
+      renderCalendario();
+      renderClassifica();
+      renderSquadre();
+    }
+
+    init();
+  </script>
+</body>
+</html>
