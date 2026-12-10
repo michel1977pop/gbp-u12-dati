@@ -1,5 +1,5 @@
 {
-  "_aggiornato_il": "2026-12-01",
+  "_aggiornato_il": "2026-12-10",
   "risultati": {
     "102": {
       "a": 41,
@@ -32,6 +32,13 @@
     "112": {
       "a": 9,
       "b": 37,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "114": {
+      "a": 38,
+      "b": 34,
       "customDate": "",
       "customTime": "",
       "note": ""
