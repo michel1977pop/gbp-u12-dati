@@ -1,19 +1,110 @@
 {
-  "_aggiornato_il": "2026-12-11",
+  "_aggiornato_il": "2026-12-14",
   "risultati": {
-    "102": { "a": 41, "b": 34, "customDate": "", "customTime": "", "note": "" },
-    "104": { "a": 35, "b": 28, "customDate": "", "customTime": "", "note": "" },
-    "105": { "a": 20, "b": 32, "customDate": "", "customTime": "", "note": "" },
-    "107": { "a": 33, "b": 43, "customDate": "", "customTime": "", "note": "" },
-    "112": { "a": 9, "b": 37, "customDate": "", "customTime": "", "note": "" },
-    "114": { "a": 38, "b": 34, "customDate": "2026-12-03", "customTime": "17:00", "note": "" },
-    "115": { "a": 14, "b": 56, "customDate": "", "customTime": "", "note": "" },
-    "118": { "a": 45, "b": 14, "customDate": "", "customTime": "", "note": "" },
-    "119": { "a": 35, "b": 53, "customDate": "", "customTime": "", "note": "" },
-    "123": { "a": 52, "b": 42, "customDate": "", "customTime": "", "note": "" },
-    "124": { "a": 28, "b": 66, "customDate": "", "customTime": "", "note": "" },
-    "125": { "a": "", "b": "", "customDate": "2027-02-27", "customTime": "09:30", "note": "Rinviata dal 12/12/2026" },
-    "126": { "a": "", "b": "", "customDate": "2026-12-13", "customTime": "16:30", "note": "" },
-    "137": { "a": "", "b": "", "customDate": "", "customTime": "10:30", "note": "" }
+    "102": {
+      "a": 41,
+      "b": 34,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "104": {
+      "a": 35,
+      "b": 28,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "105": {
+      "a": 20,
+      "b": 32,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "107": {
+      "a": 33,
+      "b": 43,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "112": {
+      "a": 9,
+      "b": 37,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "114": {
+      "a": 38,
+      "b": 34,
+      "customDate": "2026-12-03",
+      "customTime": "17:00",
+      "note": ""
+    },
+    "115": {
+      "a": 14,
+      "b": 56,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "118": {
+      "a": 45,
+      "b": 14,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "119": {
+      "a": 35,
+      "b": 53,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "123": {
+      "a": 52,
+      "b": 42,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "124": {
+      "a": 28,
+      "b": 66,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "125": {
+      "a": "",
+      "b": "",
+      "customDate": "2027-02-27",
+      "customTime": "09:30",
+      "note": "Rinviata dal 12/12/2026"
+    },
+    "126": {
+      "a": "",
+      "b": "",
+      "customDate": "2026-12-13",
+      "customTime": "16:30",
+      "note": ""
+    },
+    "130": {
+      "a": 52,
+      "b": 44,
+      "customDate": "",
+      "customTime": "",
+      "note": ""
+    },
+    "137": {
+      "a": "",
+      "b": "",
+      "customDate": "",
+      "customTime": "10:30",
+      "note": ""
+    }
   }
 }
